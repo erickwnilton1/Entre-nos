@@ -7,10 +7,42 @@ export { getSupabaseSetupError } from '../utils/supabase/config';
 export type HeartAuthor = 'eu' | 'rafaela';
 export type MuralAuthor = 'erick' | 'rafaela';
 export type MuralMessageKind = 'message' | 'update' | 'heart';
+export type AwayActor = 'erick' | 'rafaela';
+export type AwayActivityAction =
+  | 'opened_page'
+  | 'miss_you'
+  | 'smile_reason'
+  | 'reveal_message'
+  | 'checklist_checked'
+  | 'checklist_unchecked';
 
 export type Database = {
   public: {
     Tables: {
+      while_away_activities: {
+        Row: {
+          id: string;
+          actor: AwayActor;
+          action: AwayActivityAction;
+          item_index: number | null;
+          created_at: string;
+        };
+        Insert: {
+          id?: string;
+          actor: AwayActor;
+          action: AwayActivityAction;
+          item_index?: number | null;
+          created_at?: string;
+        };
+        Update: {
+          id?: string;
+          actor?: AwayActor;
+          action?: AwayActivityAction;
+          item_index?: number | null;
+          created_at?: string;
+        };
+        Relationships: [];
+      };
       mural_messages: {
         Row: {
           id: string;
@@ -77,6 +109,7 @@ export type Database = {
 };
 
 export type MuralMessage = Database['public']['Tables']['mural_messages']['Row'];
+export type AwayActivity = Database['public']['Tables']['while_away_activities']['Row'];
 
 let client: SupabaseClient<Database> | null = null;
 

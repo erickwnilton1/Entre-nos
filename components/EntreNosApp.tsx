@@ -40,7 +40,6 @@ export default function EntreNosApp() {
   if (tab === 'home') content = <Home data={data} />;
   if (tab === 'cartas') content = <Letters data={data} day={day} onOpen={setModal} />;
   if (tab === 'mem') content = <Memories data={data} onOpen={setModal} />;
-  if (tab === 'enq') content = <WhileAway data={data} day={day} />;
   if (tab === 'mural') content = <Mural />;
   if (tab === 'tm') content = <Timeline data={data} />;
 
@@ -50,7 +49,12 @@ export default function EntreNosApp() {
     <>
       <DecorativePetals />
       <Navigation tabs={TABS} currentTab={tab} onSelect={openTab} />
-      <main className="wrap" key={tab}>{content}</main>
+      <main className="wrap">
+        {tab !== 'enq' && content}
+        <div hidden={tab !== 'enq'}>
+          <WhileAway data={data} day={day} active={tab === 'enq'} />
+        </div>
+      </main>
       {modal && <ContentModal modal={modal} data={data} day={day} onClose={closeModal} />}
     </>
   );
